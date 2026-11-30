@@ -1,10 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}My To-Do List!{% endblock %}
+
+{% block content %}
+ <section class="py-5 text-center container">
+    <div class="row py-lg-5">
+      <div class="col-lg-6 col-md-8 mx-auto" data-bs-theme="dark">
+        <h1 class="fw-light">Welcome to your To-Do List!</h1>
+        <p class="bs-emphasis-color">You today's tasks:</p>
+          <p>
+          <a href="" class="btn btn-primary my-2">New task</a>
+        </p>
+      </div>
+    </div>
+  </section>
+<div class="row mb-3 text-center">
+    <div class="col-4 themed-grid-col">Upcoming column</div>
+    <div class="col-4 themed-grid-col">In progress column</div>
+    <div class="col-4 themed-grid-col">Done column</div> </div>
+
+{% endblock %}

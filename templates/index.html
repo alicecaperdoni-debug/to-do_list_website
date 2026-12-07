@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from 'bootstrap5/form.html' import render_form %}
 {% block title %}My To-Do List!{% endblock %}
 
 {% block content %}
@@ -6,16 +7,19 @@
     <div class="row py-lg-5">
       <div class="col-lg-6 col-md-8 mx-auto" data-bs-theme="dark">
         <h1 class="fw-light">Welcome to your To-Do List!</h1>
-        <p class="bs-emphasis-color">You today's tasks:</p>
-          <p>
-          <a href="{{url_for('add_task')}}" class="btn btn-primary my-2">New task</a>
-        </p>
+          <h2 class="fw-light">{{day}}</h2>
+         {{render_form(form)}}
       </div>
     </div>
+     <h2>You today's tasks:</h2>
   </section>
 <div class="row mb-3 text-center">
-    <div class="col-4 themed-grid-col">Upcoming column</div>
-    <div class="col-4 themed-grid-col">In progress column</div>
-    <div class="col-4 themed-grid-col">Done column</div> </div>
+    <h3>TO-DO</h3>
+    {% for task in all_tasks:%}
+    <ul>
+        <li>{{task.name}}</li>
+    </ul>
+    {% endfor %}
+</div>
 
 {% endblock %}

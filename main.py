@@ -11,7 +11,9 @@ from flask_bootstrap import Bootstrap5
 import os
 import datetime as dt
 
-#TODO Puoi cliccare sui tasks per barrarli e sbarrarli
+#TODO Estetica: done; Form
+
+#TODO Rimane salvato nel DB se è fatto o no
 
 #TODO Opzioni 'Modifica', 'Elimina'
 
@@ -40,6 +42,7 @@ class Tasks(db.Model):
 with app.app_context():
     db.create_all()
 
+done_tasks = []
 @app.route('/', methods=['GET', 'POST'])
 def home():
     task_form = NewTask()
@@ -54,7 +57,11 @@ def home():
     today_strf = today.strftime("%d/%m/%Y")
     result = db.session.execute(db.select(Tasks))
     tasks = result.scalars().all()
-    return render_template('index.html', all_tasks=tasks, day=today_strf, form=task_form)
+    task_id = request.args.get("id")
+    if task_id:
+        task = db.get_or_404(Tasks, task_id)
+        done_tasks.append(task.id)
+    return render_template('index.html', all_tasks=tasks, day=today_strf, form=task_form, done=done_tasks)
 
 if __name__ == '__main__':
     app.run(debug=True)

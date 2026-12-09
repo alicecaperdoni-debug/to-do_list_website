@@ -16,9 +16,16 @@
 <div class="row mb-3 text-center">
     <h3>TO-DO</h3>
     {% for task in all_tasks:%}
-    <ul>
-        <li>{{task.name}}</li>
-    </ul>
+    {% if task.id not in done: %}
+        <ul>
+            <li><a class="btn btn-secondary" href="{{url_for('home', id=task.id)}}" role="button">{{task.name}}</a></li>
+        </ul>
+    {% endif %}
+    {% if task.id in done: %}
+        <ul>
+            <li><a class="btn btn-outline-secondary disabled" href="" role="button">{{task.name}}</a></li>
+        </ul>
+    {% endif %}
     {% endfor %}
 </div>
 

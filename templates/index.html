@@ -5,7 +5,7 @@
 {% block content %}
  <section class="py-5 text-center container">
     <div class="row py-lg-5">
-      <div class="col-lg-6 col-md-8 mx-auto" data-bs-theme="dark">
+      <div class="col-lg-6 col-md-8 mx-auto" data-bs-theme="light">
         <h1 class="fw-light">Welcome to your To-Do List!</h1>
           <h2 class="fw-light">{{day}}</h2>
          {{render_form(form)}}
@@ -18,15 +18,18 @@
     {% for task in all_tasks:%}
     {% if task.id not in done: %}
         <ul>
-            <li><a class="btn btn-secondary" href="{{url_for('home', id=task.id)}}" role="button">{{task.name}}</a></li>
-        </ul>
-    {% endif %}
-    {% if task.id in done: %}
-        <ul>
-            <li><a class="btn btn-outline-secondary disabled" href="" role="button">{{task.name}}</a></li>
+            <li><a class="btn btn-light" href="{{url_for('home', id=task.id)}}" role="button">{{task.name}}</a></li>
         </ul>
     {% endif %}
     {% endfor %}
 </div>
-
+<div class="row mb-3 text-center">
+    {% for task in all_tasks:%}
+    {% if task.id in done: %}
+        <ul>
+            <li><a class="btn btn-light" href="" role="button"><del>{{task.name}}</del></a></li>
+        </ul>
+    {% endif %}
+    {% endfor %}
+</div>
 {% endblock %}

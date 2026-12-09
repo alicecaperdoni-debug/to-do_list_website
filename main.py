@@ -11,8 +11,6 @@ from flask_bootstrap import Bootstrap5
 import os
 import datetime as dt
 
-#TODO Estetica: done; Form
-
 #TODO Rimane salvato nel DB se è fatto o no
 
 #TODO Opzioni 'Modifica', 'Elimina'

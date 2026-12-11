@@ -1,5 +1,3 @@
-#Esempio facile: https://flask.io/U8SmTFppSYfY
-#Sito più complesso: https://trello.com/it/guide/trello-101
 from flask import Flask, render_template, request, redirect, url_for
 from flask_wtf import FlaskForm
 from wtforms import StringField, SubmitField
@@ -10,8 +8,6 @@ from sqlalchemy import Integer, String
 from flask_bootstrap import Bootstrap5
 import os
 import datetime as dt
-
-#TODO Opzioni 'Modifica', 'Elimina'
 
 app = Flask(__name__)
 
@@ -62,6 +58,15 @@ def home():
         db.session.commit()
 
     return render_template('index.html', all_tasks=tasks, day=today_strf, form=task_form)
+
+@app.route('/delete', methods=['GET', 'POST'])
+def delete():
+    task_id = request.args.get("id", type=int)
+    if task_id is not None:
+        task = db.get_or_404(Tasks, task_id)
+        db.session.delete(task)
+        db.session.commit()
+    return redirect(url_for('home'))
 
 if __name__ == '__main__':
     app.run(debug=True)

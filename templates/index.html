@@ -18,7 +18,8 @@
     {% for task in all_tasks:%}
     {% if task.done == 0: %}
         <ul>
-            <li><a class="btn btn-light" href="{{url_for('home', id=task.id)}}" role="button">{{task.name}}</a></li>
+            <li><a class="btn btn-light" href="{{url_for('home', id=task.id)}}" role="button">{{task.name}}</a>
+                <a class="btn btn-outline-danger" href="{{url_for('delete', id=task.id)}}" role="button">X</a></li>
         </ul>
     {% endif %}
     {% endfor %}
@@ -27,7 +28,8 @@
     {% for task in all_tasks:%}
     {% if task.done == 1: %}
         <ul>
-            <li><a class="btn btn-light" href="{{url_for('home', id=task.id)}}" role="button"><del>{{task.name}}</del></a></li>
+            <li><a class="btn btn-light" href="{{url_for('home', id=task.id)}}" role="button"><del>{{task.name}}</del></a>
+            <a class="btn btn-outline-danger" href="{{url_for('delete', id=task.id)}}" role="button">X</a></li>
         </ul>
     {% endif %}
     {% endfor %}
